@@ -1,19 +1,18 @@
 class Solution:
     def findContentChildren(self, g: list[int], s: list[int]) -> int:
-        left=0
-        right=0
-        sizeG=len(g)
-        sizeS=len(s)
+        i=j=0
+        count=0
         g.sort()
         s.sort()
-        count=0
-        while left<sizeG and right<sizeS:
-            if g[left]<=s[right]:
+        gsize=len(g)
+        ssize=len(s)
+        while i<gsize and j <ssize:
+            if g[i]<=s[j]:
                 count+=1
-                left+=1
-                right+=1
+                i+=1
+                j+=1
             else:
-                right+=1
+                j+=1
         return count
-            
+
         
