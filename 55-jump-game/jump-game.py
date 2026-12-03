@@ -1,12 +1,12 @@
 class Solution:
     def canJump(self, nums: list[int]) -> bool:
-        max_distance=0
+        maxdistance=0
         for i in range(len(nums)):
-            if i>max_distance:
+            if i>maxdistance:
                 return False
-            max_distance=max(max_distance,i+nums[i])
+            maxdistance=max(maxdistance,i+nums[i])
 
-            if max_distance>=len(nums)-1:
+            if maxdistance>=len(nums)-1:
                 return True
         return True
         
