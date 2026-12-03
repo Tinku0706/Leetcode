@@ -1,7 +1,7 @@
 class Solution:
     def merge(self, intervals: list[list[int]]) -> list[list[int]]:
-        intervals.sort()
         res=[]
+        intervals.sort()
 
         for interval in intervals:
             if not res or res[-1][1]<interval[0]:
