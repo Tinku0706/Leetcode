@@ -1,5 +1,7 @@
 class Solution:
     def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int: 
+        if len(intervals)==0:
+            return 0
         count=0
         intervals.sort(key=lambda x:x[1])
         finished=intervals[0][1]
