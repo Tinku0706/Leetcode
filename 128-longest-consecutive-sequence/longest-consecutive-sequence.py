@@ -1,18 +1,13 @@
 class Solution:
-    def longestConsecutive(self, nums: List[int]) -> int:
-        if len(nums)==0:
-            return 0
-        maxc=0
-        s=set()
-        for i in nums:
-            s.add(i)
+    def longestConsecutive(self, nums: list[int]) -> int:
+        s=set(nums)
+        count=maxc=0
         for i in s:
             if i-1 not in s:
-                count=1
                 current=i
+                count=1
                 while current+1 in s:
                     count+=1
                     current+=1
                 maxc=max(maxc,count)
         return maxc
-        
