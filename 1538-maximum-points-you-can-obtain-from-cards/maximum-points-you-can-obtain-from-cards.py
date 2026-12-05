@@ -1,13 +1,13 @@
 class Solution:
     def maxScore(self, cardPoints: list[int], k: int) -> int:
-        n = len(cardPoints)
-        if k == n:
+        size=len(cardPoints)
+        if size==k:
             return sum(cardPoints)
-        window = n-k
-        total = sum(cardPoints)
-        curr = sum(cardPoints[:window])
-        mini = curr
-        for right in range(window,n):
-            curr += cardPoints[right]-cardPoints[right-window]
-            mini = min(mini,curr)
-        return total-mini    
+        window=size-k
+        total=sum(cardPoints)
+        cur=sum(cardPoints[:window])
+        mini=cur
+        for i in range(window,len(cardPoints)):
+            cur+=cardPoints[i]-cardPoints[i-window]
+            mini=min(mini,cur)
+        return total-mini
