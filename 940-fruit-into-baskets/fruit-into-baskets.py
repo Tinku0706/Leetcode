@@ -1,15 +1,15 @@
 class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
-        left=0
-        maxi=0
-        freq={}
+        left=total=maxc=0
+        mp={}
         for right in range(len(fruits)):
-            freq[fruits[right]]=freq.get(fruits[right],0)+1
-            while len(freq)>2:
-                freq[fruits[left]]-=1
-                if freq[fruits[left]]==0:
-                    del freq[fruits[left]]
+            mp[fruits[right]]=mp.get(fruits[right],0)+1
+
+            while len(mp)>2:
+                mp[fruits[left]]-=1
+                if mp[fruits[left]]==0:
+                    del mp[fruits[left]]
                 left+=1
-            maxi=max(maxi,right-left+1)
-        return maxi
+            maxc=max(maxc,right-left+1)
+        return maxc
         
