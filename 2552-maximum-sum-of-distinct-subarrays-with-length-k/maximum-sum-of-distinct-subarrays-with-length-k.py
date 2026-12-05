@@ -3,10 +3,9 @@ class Solution:
         total=maxc=0
         mp={}
         left=0
-        for right in range(0,len(nums)):
+        for right in range(len(nums)):
             total+=nums[right]
             mp[nums[right]]=mp.get(nums[right],0)+1
-
             if right-left+1>k:
                 total-=nums[left]
                 mp[nums[left]]-=1
@@ -16,5 +15,5 @@ class Solution:
             if len(mp)==k and right-left+1==k:
                 maxc=max(maxc,total)
         return maxc
-            
+
         
