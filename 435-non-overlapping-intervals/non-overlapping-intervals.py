@@ -1,15 +1,12 @@
 class Solution:
-    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int: 
-        if len(intervals)==0:
-            return 0
-        count=0
+    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:
         intervals.sort(key=lambda x:x[1])
+        count=0
         finished=intervals[0][1]
         for i in range(1,len(intervals)):
-            if intervals[i][0]>=finished:
-                finished=intervals[i][1]
-            else:
+            if intervals[i][0]<finished:
                 count+=1
+            else:
+                finished=intervals[i][1]
         return count
-
         
