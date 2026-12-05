@@ -8,3 +8,5 @@ class Solution:
             maxsum=max(maxsum,total)
         return maxsum/k
         
+
+        
