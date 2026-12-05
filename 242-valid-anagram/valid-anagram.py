@@ -2,12 +2,13 @@ class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
         if len(s)!=len(t):
             return False
-        mp1=Counter(s)
-        mp2=Counter(t)
+        mp1={}
+        mp2={}
+        for i in range(len(s)):
+            mp1[s[i]]=mp1.get(s[i],0)+1
+            mp2[t[i]]=mp2.get(t[i],0)+1
         for key,value in mp1.items():
             if key not in mp2 or value!=mp2[key]:
                 return False
         return True
-
-        
         
